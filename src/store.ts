@@ -48,16 +48,24 @@ function done(tx: IDBTransaction): Promise<void> {
   })
 }
 
-export async function addFile(file: File | Blob, name: string): Promise<LibraryEntry> {
+export async function addFile(file: File | Blob, name: string, opts: { replaceSameName?: boolean } = {}): Promise<LibraryEntry> {
   // Copy the bytes now: a File handed over by the iOS picker can become unreadable later.
   const buf = await file.arrayBuffer()
   const blob = new Blob([buf], { type: file.type || 'application/octet-stream' })
   const d = await db()
   // Re-opening the same file replaces the earlier copy instead of duplicating it.
-  const existing = (await listFiles()).find((f) => f.name === name && f.size === blob.size)
+  // A file LimeCAD generates again (an edited copy, say) replaces the earlier one of that name.
+  const all = await listFiles()
+  const existing = all.find((f) => f.name === name && (opts.replaceSameName || f.size === blob.size))
   const now = Date.now()
   const entry: LibraryEntry = { id: existing?.id ?? crypto.randomUUID(), name, size: blob.size, addedAt: existing?.addedAt ?? now, openedAt: now }
   const tx = d.transaction(['files', 'meta'], 'readwrite')
+  if (opts.replaceSameName)
+    for (const f of all)
+      if (f.name === name && f.id !== entry.id) {
+        tx.objectStore('files').delete(f.id)
+        tx.objectStore('meta').delete(f.id)
+      }
   tx.objectStore('files').put({ id: entry.id, blob })
   tx.objectStore('meta').put(entry)
   await done(tx)

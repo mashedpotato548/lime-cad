@@ -418,7 +418,7 @@ textarea.field {
   }
 }
 
-/* Sunburst turning slowly behind the eye. */
+/* Sunburst turning slowly behind the lemons. */
 .hero-rays {
   position: absolute;
   left: 50%;
@@ -551,76 +551,156 @@ textarea.field {
   animation-duration: 3.8s;
 }
 
-/* The eye: iris ticks are a protractor, the pupil a crosshair. */
-.hero-eye {
+/* The lemons: a slice turning like a setting sun, fruit bobbing around it. */
+.hero-lemons {
   position: absolute;
   left: 50%;
-  bottom: calc(100% - var(--horizon) - 16px);
-  width: min(47%, 196px);
-  margin-left: calc(min(47%, 196px) / -2);
+  bottom: calc(100% - var(--horizon) - 18px);
+  width: min(100%, 430px);
+  transform: translateX(-50%);
   overflow: visible;
-  animation: eye-rise 0.9s var(--ease-pop) 0.25s backwards;
+  pointer-events: none;
 }
 
-@keyframes eye-rise {
+.lemon-wheel,
+.lemon-turn,
+.lemon-kick,
+.lemon-fruit,
+.lemon-bob,
+.lemon-tumble,
+.juice {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lemon-wheel {
+  animation: lemon-rise 0.9s var(--ease-pop) 0.25s backwards;
+}
+
+@keyframes lemon-rise {
   from {
     opacity: 0;
-    transform: translateY(46px) scale(0.6);
+    transform: translateY(46px) scale(0.5) rotate(-120deg);
   }
 }
 
-.eye-blink {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 6.4s infinite;
+.lemon-turn {
+  animation: spin 38s linear infinite;
 }
 
-@keyframes blink {
+.lemon-kick {
+  transition: transform 0.9s var(--ease-pop);
+}
+
+.lemon-fruit {
+  animation: lemon-pop 0.7s var(--ease-pop) backwards;
+}
+
+.lemon-fruit.f1 {
+  animation-delay: 0.45s;
+}
+
+.lemon-fruit.f2 {
+  animation-delay: 0.55s;
+}
+
+.lemon-fruit.f3 {
+  animation-delay: 0.65s;
+}
+
+.lemon-fruit.f4 {
+  animation-delay: 0.75s;
+}
+
+@keyframes lemon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-90deg);
+  }
+}
+
+.lemon-bob {
+  animation: lemon-bob 5.6s ease-in-out infinite alternate;
+}
+
+.f2 .lemon-bob {
+  animation-duration: 4.4s;
+  animation-delay: -2s;
+}
+
+@keyframes lemon-bob {
+  from {
+    transform: translateY(-6px) rotate(-7deg);
+  }
+  to {
+    transform: translateY(7px) rotate(8deg);
+  }
+}
+
+.lemon-tumble {
+  animation: lemon-tumble 9s ease-in-out infinite alternate;
+}
+
+.f4 .lemon-tumble {
+  animation-duration: 7s;
+  animation-delay: -3s;
+}
+
+@keyframes lemon-tumble {
+  from {
+    transform: translateY(-5px) rotate(-28deg);
+  }
+  to {
+    transform: translateY(6px) rotate(34deg);
+  }
+}
+
+/* Juice: a squirt now and then, and a bigger one on a tap. */
+.juice {
+  opacity: 0;
+  animation: juice-idle 7s linear infinite;
+}
+
+@keyframes juice-idle {
   0%,
-  91%,
+  86% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(var(--rot)) scale(0.3);
+  }
+  88% {
+    opacity: 1;
+  }
   100% {
-    transform: scaleY(1);
-  }
-  94% {
-    transform: scaleY(0.05);
-  }
-  97% {
-    transform: scaleY(1);
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 0.8), calc(var(--dy) * 0.8)) rotate(var(--rot)) scale(1);
   }
 }
 
-.eye-ticks {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: spin 46s linear infinite;
+.squeeze .juice {
+  animation: juice-squirt 0.8s var(--ease-out) 1 backwards;
 }
 
-.eye-ball {
-  transition: transform 0.28s var(--ease-out);
-  animation: eye-wander 11s ease-in-out infinite;
-}
-
-.eye-ball.tracking {
-  animation: none;
-}
-
-@keyframes eye-wander {
-  0%,
-  18%,
+@keyframes juice-squirt {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(var(--rot)) scale(0.3);
+  }
+  70% {
+    opacity: 1;
+  }
   100% {
-    transform: translate(0, 0);
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1.25);
   }
-  24%,
+}
+
+.squeeze .lemon-bob {
+  animation: lemon-hop 0.8s var(--ease-pop) 1;
+}
+
+@keyframes lemon-hop {
   40% {
-    transform: translate(-24px, 4px);
-  }
-  46%,
-  62% {
-    transform: translate(22px, -5px);
-  }
-  68%,
-  80% {
-    transform: translate(6px, 9px);
+    transform: translateY(-16px) rotate(-22deg);
   }
 }
 
@@ -1307,6 +1387,8 @@ textarea.field {
 .pdf-container {
   position: absolute;
   inset: 0;
+  /* Keeps the page layers below the buttons that float over the pages. */
+  isolation: isolate;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x pan-y;
@@ -1385,7 +1467,8 @@ textarea.field {
 .sheet-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  /* Above the "busy" veil: a password can be asked while a file is opening. */
+  z-index: 80;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1700,7 +1783,7 @@ textarea.field {
   position: fixed;
   left: 50%;
   bottom: calc(var(--bottom) + 104px);
-  z-index: 80;
+  z-index: 90;
   width: max-content;
   max-width: min(86vw, 420px);
   padding: 12px 17px;
@@ -2168,4 +2251,340 @@ textarea.field {
     animation-duration: 3s !important;
     animation-iteration-count: infinite !important;
   }
+}
+
+/* ------------------------------------------------------------ pdf editor */
+
+.topbar-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px 0 11px;
+  margin-right: 2px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--hot);
+  font-family: var(--display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out);
+}
+
+.topbar-pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--hot);
+}
+
+.topbar-pill.on {
+  background: var(--sun);
+  box-shadow: 3px 3px 0 var(--sky);
+}
+
+.pill-icon {
+  display: grid;
+}
+
+.pdf-view:has(.pdf-bottom:not([hidden])) .page-pill {
+  bottom: 14px;
+}
+
+.pdf-view:has(.pdf-bottom:not([hidden])) .pdf-container .pdfViewer {
+  padding-bottom: 80px;
+}
+
+.pdf-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pdf-layer.l-erase {
+  z-index: 4;
+}
+
+.pdf-layer.l-hl {
+  z-index: 5;
+  mix-blend-mode: multiply;
+}
+
+.pdf-layer.l-ink {
+  z-index: 6;
+}
+
+.pdf-drawing .pdf-layer.l-ink {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pdf-drawing .annotationLayer {
+  pointer-events: none;
+}
+
+.pdf-layer .preview {
+  opacity: 0.85;
+}
+
+.pdf-layer .pdf-drag {
+  fill: none;
+  stroke: #5f82ff;
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 4;
+}
+
+.pdf-layer .pdf-selection {
+  fill: rgba(95, 130, 255, 0.08);
+  stroke: #5f82ff;
+  stroke-width: 2px;
+  stroke-dasharray: 6 4;
+  animation: march 0.8s linear infinite;
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+.pdf-view .cad-hint {
+  transition: opacity 0.4s;
+}
+
+.pdf-view .cad-hint.faded {
+  opacity: 0;
+}
+
+.tool.danger {
+  color: var(--danger);
+  border-color: rgba(255, 90, 60, 0.6);
+}
+
+.btn.small {
+  min-height: 44px;
+  padding: 0 13px;
+  font-size: 11px;
+}
+
+/* Page picker for "Extract pages". */
+.extract-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.extract-bar .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 14px 12px;
+  padding: 4px 2px 6px;
+}
+
+.thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text);
+}
+
+.thumb-paper {
+  width: 100%;
+  aspect-ratio: 0.72;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 2.5px solid transparent;
+  overflow: hidden;
+  transition: border-color 0.12s, transform 0.14s var(--ease-pop);
+}
+
+.thumb canvas {
+  max-width: 100%;
+  max-height: 100%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.thumb canvas.ready {
+  opacity: 1;
+}
+
+.thumb-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.thumb-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  transform: scale(0);
+  transition: transform 0.16s var(--ease-pop);
+}
+
+.thumb.on .thumb-paper {
+  border-color: var(--lime);
+  transform: scale(0.95);
+}
+
+.thumb.on .thumb-num {
+  color: var(--lime);
+}
+
+.thumb.on .thumb-check {
+  transform: scale(1);
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: -16px;
+  margin: 0 -14px -16px;
+  padding: 12px 19px calc(16px + var(--bottom)) 14px;
+  background: linear-gradient(transparent, var(--surface) 26%);
+}
+
+/* Merge list. */
+.merge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.merge-empty {
+  padding: 18px 6px;
+  text-align: center;
+}
+
+.merge-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px 6px 10px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+}
+
+.merge-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.merge-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0 6px;
+}
+
+.merge-name strong {
+  display: block;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.merge-name small {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.merge-row .icon-btn {
+  width: 38px;
+  height: 38px;
+}
+
+.merge-row .icon-btn.dim {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.merge-add {
+  display: flex;
+  gap: 10px;
+}
+
+.merge-add .btn {
+  flex: 1;
+}
+
+/* Home: secondary tool card. */
+.tool-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% - 6px);
+  margin-top: 16px;
+  padding: 13px 14px 13px 13px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--line-strong);
+  text-align: left;
+  animation: pop-in 0.5s var(--ease-pop) 0.45s backwards;
+  transition: transform 0.12s var(--ease-out);
+}
+
+.tool-card:active {
+  transform: scale(0.98);
+}
+
+.tool-card .open-text {
+  flex: 1;
+}
+
+.tool-card .open-text strong {
+  font-size: 16px;
+}
+
+.tool-card-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--sky);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--violet);
 }

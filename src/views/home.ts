@@ -167,10 +167,24 @@ export function createHomeView(): View {
           h('span', { class: 'open-text' }, h('strong', null, 'Open files'), h('small', null, 'ZIP · RAR · PDF · DWG · DXF')),
         ),
         input,
+        h(
+          'button',
+          {
+            class: 'tool-card',
+            type: 'button',
+            onclick: async () => {
+              const { openMergeSheet } = await import('./pdftools')
+              openMergeSheet([])
+            },
+          },
+          h('span', { class: 'tool-card-icon' }, icon('merge', 24)),
+          h('span', { class: 'open-text' }, h('strong', null, 'Merge PDFs'), h('small', null, 'Join several PDFs into one')),
+          icon('chevron', 20),
+        ),
         installHint,
         recentHead,
         list,
-        h('footer', { class: 'home-foot' }, h('b', null, 'LimeCAD'), h('span', null, `No account · No cloud · No ads · v${__APP_VERSION__}`)),
+        h('footer', { class: 'home-foot' }, h('b', null, 'LimeCAD'), h('span', null, `No account · No cloud · v${__APP_VERSION__}`)),
       ),
     ),
   )

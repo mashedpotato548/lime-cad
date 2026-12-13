@@ -18,7 +18,7 @@ export async function openBlob(blob: Blob, name: string, ctx: OpenContext): Prom
       pushView(await createArchiveView(blob, name, ctx))
     } else if (kind === 'pdf') {
       const { createPdfView } = await import('./views/pdf')
-      pushView(await createPdfView(blob, name))
+      pushView(await createPdfView(blob, name, ctx))
     } else if (kind === 'cad') {
       const { createCadView } = await import('./views/cad')
       pushView(await createCadView(blob, name, ctx))

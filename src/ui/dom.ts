@@ -82,6 +82,14 @@ const ICONS: Record<string, string> = {
   chevron: '<path d="M9 5l7 7-7 7"/>',
   home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  highlight: '<path d="M4 20.5h8"/><path d="M15 3.5l5.5 5.5-8 8H7v-5.5z"/><path d="M10.5 8l5.5 5.5" opacity=".6"/>',
+  underline: '<path d="M7 4v7a5 5 0 0 0 10 0V4"/><path d="M5 20.5h14"/>',
+  textedit: '<path d="M3.500 6V4.500h11V6M9 4.500v12M6.500 16.500h5"/><path d="M14 20.500l.9-3.400 5-5a1.400 1.400 0 0 1 2 2l-5 5z"/>',
+  merge: '<path d="M5 3.500h6v7H5zM13 3.500h6v7h-6z"/><path d="M8 10.500v2.500a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.500M12 15v5.500M9.500 18l2.500 2.500 2.500-2.500"/>',
+  pages: '<rect x="4" y="3" width="11" height="14" rx="1.500"/><path d="M8 21h10.500a1.500 1.500 0 0 0 1.500-1.500V8"/>',
+  save: '<path d="M5 3.500h11l3.500 3.500v12.500a1 1 0 0 1-1 1H5.500a1 1 0 0 1-1-1V4.500a1 1 0 0 1 .5-1z"/><path d="M8 3.500V9h7V3.500M8 20.500v-6h8v6"/>',
+  up: '<path d="M12 19.500V5M6 11l6-6 6 6"/>',
+  down: '<path d="M12 4.500V19M6 13l6 6 6-6"/>',
   eraser: '<path d="M4 16l9-10 7 6-7 8H8z"/><path d="M9.500 10l7 6M4 20h16"/>',
 }
 
