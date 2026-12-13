@@ -5,27 +5,49 @@ import { createRequire } from 'node:module'
 const { chromium } = createRequire(import.meta.url)('playwright')
 
 // The mark: an "L" drawn the way a CAD program shows a selected polyline, with
-// square grips on its vertices, and a quarter arc swinging between the two legs.
+// square grips on its vertices and a quarter arc swinging between the two legs.
+// It stands on a rave-flyer dusk: cobalt sky, burning horizon, perspective grid.
 function logo({ rounded, pad = 0 }) {
   const s = 1 - pad * 2
   const t = 512 * pad
-  const grip = (x, y) => `<rect x="${x - 31}" y="${y - 31}" width="62" height="62" rx="12" fill="#f6ffe3" stroke="#12200f" stroke-width="10"/>`
+  const H = 330 // horizon
+  const grip = (x, y) => `<rect x="${x - 33}" y="${y - 33}" width="66" height="66" rx="13" fill="#fff3df" stroke="#0d0806" stroke-width="11"/>`
+  // Floor grid: lines fanning out from the vanishing point, and rows closing up toward the horizon.
+  let floor = ''
+  for (let i = -7; i <= 7; i++) floor += `M256 ${H}L${256 + i * 110} 560`
+  for (const y of [344, 366, 400, 452]) floor += `M-20 ${y}H532`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#22362a"/>
-      <stop offset="1" stop-color="#0d1711"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0844"/>
+      <stop offset="0.3" stop-color="#2a2ccf"/>
+      <stop offset="0.5" stop-color="#b8479b"/>
+      <stop offset="0.6" stop-color="#ff6a2b"/>
+      <stop offset="0.645" stop-color="#ffc21a"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a1a"/>
+      <stop offset="0.3" stop-color="#d4260c"/>
+      <stop offset="1" stop-color="#5a0a05"/>
     </linearGradient>
     <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#d2f55a"/>
-      <stop offset="1" stop-color="#8fd61f"/>
+      <stop offset="0" stop-color="#e6ff6a"/>
+      <stop offset="1" stop-color="#b4f000"/>
     </linearGradient>
+    <clipPath id="frame"><rect width="512" height="512" ${rounded ? 'rx="114"' : ''}/></clipPath>
   </defs>
-  <rect width="512" height="512" ${rounded ? 'rx="114"' : ''} fill="url(#bg)"/>
-  <g transform="translate(${t} ${t}) scale(${s})">
-    <path d="M150 176 A210 210 0 0 1 360 386" fill="none" stroke="#a8e23a" stroke-opacity="0.5" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
-    <path d="M150 118 V386 H394" fill="none" stroke="url(#ink)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-    ${grip(150, 118)}${grip(150, 386)}${grip(394, 386)}
+  <g clip-path="url(#frame)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <rect y="${H}" width="512" height="${512 - H}" fill="url(#floor)"/>
+    <path d="${floor}" fill="none" stroke="#ffde4a" stroke-width="5" opacity="0.9"/>
+    <rect y="${H - 3}" width="512" height="7" fill="#fff3b0"/>
+    <g transform="translate(${t} ${t}) scale(${s})">
+      <path d="M150 176 A210 210 0 0 1 360 386" fill="none" stroke="#fff3df" stroke-width="13" stroke-linecap="round" stroke-dasharray="2 27"/>
+      <path d="M162 130 V398 H406" fill="none" stroke="#0d0806" stroke-opacity="0.55" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M150 118 V386 H394" fill="none" stroke="#0d0806" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M150 118 V386 H394" fill="none" stroke="url(#ink)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+      ${grip(150, 118)}${grip(150, 386)}${grip(394, 386)}
+    </g>
   </g>
 </svg>`
 }

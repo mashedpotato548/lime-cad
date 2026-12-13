@@ -62,6 +62,17 @@ Built with Vite and TypeScript. DWG and DXF reading uses
 [zip.js](https://gildas-lormeau.github.io/zip.js/) and
 [node-unrar-js](https://github.com/YuJianrong/node-unrar.js).
 
+## Design
+
+The interface is styled after early-90s rave flyers ("acid graphics"): a dusk
+sky over a perspective drafting grid, an eye whose iris is a protractor, acid
+lime on warm black, fat display type and hard offset shadows. Everything is
+CSS and inline SVG; motion is switched off when the phone asks for reduced
+motion.
+
+Typefaces, bundled for offline use under the SIL Open Font License: Unbounded,
+Shrikhand, Space Grotesk, JetBrains Mono.
+
 ## License
 
 GPL-3.0-or-later, because LibreDWG is GPL. The RAR extraction code is under the

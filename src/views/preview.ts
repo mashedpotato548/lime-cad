@@ -79,7 +79,7 @@ export async function createPreviewView(blob: Blob, name: string, kind: 'image' 
 
   const el = h(
     'div',
-    { class: 'view' },
+    { class: 'view preview-view' },
     h(
       'header',
       { class: 'topbar' },

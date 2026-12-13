@@ -26,8 +26,8 @@ export default defineConfig({
         orientation: 'any',
         start_url: './',
         scope: './',
-        background_color: '#0e1410',
-        theme_color: '#0e1410',
+        background_color: '#0d0806',
+        theme_color: '#0d0806',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -35,7 +35,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,mjs,css,html,wasm,png,svg,bcmap,pfb,ttf,icc,webmanifest}'],
+        globPatterns: ['**/*.{js,mjs,css,html,wasm,png,svg,woff2,bcmap,pfb,ttf,icc,webmanifest}'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         clientsClaim: true,

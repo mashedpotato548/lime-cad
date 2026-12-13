@@ -92,7 +92,7 @@ export function icon(name: string, size = 24): SVGSVGElement {
   svg.setAttribute('height', String(size))
   svg.setAttribute('fill', 'none')
   svg.setAttribute('stroke', 'currentColor')
-  svg.setAttribute('stroke-width', '1.8')
+  svg.setAttribute('stroke-width', '2')
   svg.setAttribute('stroke-linecap', 'round')
   svg.setAttribute('stroke-linejoin', 'round')
   svg.setAttribute('aria-hidden', 'true')
@@ -122,7 +122,7 @@ export function toast(message: string, ms = 2600) {
 /** Full-screen blocking spinner. Returns an object to update the label or dismiss. */
 export function busy(label: string) {
   const text = h('div', { class: 'busy-label' }, label)
-  const el = h('div', { class: 'busy' }, h('div', { class: 'busy-card' }, h('div', { class: 'spinner' }), text))
+  const el = h('div', { class: 'busy' }, h('div', { class: 'busy-card' }, h('div', { class: 'spinner' }, h('i')), text))
   document.body.appendChild(el)
   return {
     set(l: string) {
@@ -150,6 +150,7 @@ export function sheet(title: string, body: Child, opts: { onClose?: () => void; 
     setTimeout(() => backdrop.remove(), 180)
     opts.onClose?.()
   }
+  panel.appendChild(h('div', { class: 'sheet-grab', 'aria-hidden': 'true' }))
   panel.appendChild(
     h('div', { class: 'sheet-head' }, h('div', { class: 'sheet-title' }, title), iconButton('close', 'Close', close)),
   )

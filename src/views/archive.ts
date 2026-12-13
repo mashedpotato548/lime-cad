@@ -126,6 +126,7 @@ export async function createArchiveView(blob: Blob, name: string, ctx: OpenConte
   }
 
   function render() {
+    list.classList.toggle('searching', !!query)
     clear(crumbs)
     const parts = cwd ? cwd.split('/') : []
     const crumb = (label: string, path: string, current: boolean) =>
@@ -180,7 +181,7 @@ export async function createArchiveView(blob: Blob, name: string, ctx: OpenConte
 
   const el = h(
     'div',
-    { class: 'view' },
+    { class: 'view archive-view' },
     h(
       'header',
       { class: 'topbar' },

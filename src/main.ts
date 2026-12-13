@@ -1,3 +1,4 @@
+import './fonts.css'
 import './styles.css'
 import { initNav } from './nav'
 import { requestPersistence } from './store'

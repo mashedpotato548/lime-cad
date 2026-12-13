@@ -55,7 +55,7 @@ const MODES: { id: Mode; label: string; icon: string }[] = [
   { id: 'annotate', label: 'Annotate', icon: 'note' },
 ]
 
-const DARK_BG = '#1c2126'
+const DARK_BG = '#15110f'
 const SIZE_STEPS: { label: string; factor: number }[] = [
   { label: 'Small', factor: 0.6 },
   { label: 'Medium', factor: 1 },
@@ -140,7 +140,7 @@ export async function createCadView(blob: Blob, name: string, ctx: OpenContext):
   canvas.style.transformOrigin = '0 0'
 
   const bg = () => (paper ? '#ffffff' : DARK_BG)
-  const accent = () => (paper ? '#2f7a0a' : '#b6f03f')
+  const accent = () => (paper ? '#e8320f' : '#c8ff1a')
   const toLocal = (sx: number, sy: number): [number, number] => [(sx - view.tx) / view.scale, (view.ty - sy) / view.scale]
   const sX = (x: number) => x * view.scale + view.tx
   const sY = (y: number) => view.ty - y * view.scale
@@ -307,7 +307,7 @@ export async function createCadView(blob: Blob, name: string, ctx: OpenContext):
     octx.clearRect(0, 0, W, H)
     for (const m of markups) {
       const sel = m.id === selected
-      if (sel) drawPrims(octx, markupPrims(m), view, scene.origin, paper ? 'rgba(47,122,10,0.35)' : 'rgba(182,240,63,0.4)', dpr, 7)
+      if (sel) drawPrims(octx, markupPrims(m), view, scene.origin, paper ? 'rgba(232,50,15,0.3)' : 'rgba(200,255,26,0.4)', dpr, 7)
       drawPrims(octx, markupPrims(m), view, scene.origin, markupCss(m.color, paper), dpr)
     }
     const pv = previewMarkup()
@@ -353,7 +353,7 @@ export async function createCadView(blob: Blob, name: string, ctx: OpenContext):
     for (let i = 2; i < p.length; i += 2) octx.lineTo(sX(p[i]), sY(p[i + 1]))
     if (tool === 'area' && p.length >= 6) {
       octx.closePath()
-      octx.fillStyle = paper ? 'rgba(47,122,10,0.14)' : 'rgba(182,240,63,0.16)'
+      octx.fillStyle = paper ? 'rgba(232,50,15,0.12)' : 'rgba(200,255,26,0.16)'
       octx.fill()
     }
     octx.stroke()
@@ -1124,7 +1124,7 @@ export async function createCadView(blob: Blob, name: string, ctx: OpenContext):
 
   const el = h(
     'div',
-    { class: 'view' },
+    { class: 'view cad-view' },
     h('header', { class: 'topbar' }, iconButton('back', 'Back', goBack), h('div', { class: 'topbar-title' }, h('strong', null, name), subtitle), iconButton('layers', 'Layers', showLayers), iconButton('more', 'Export and options', menu)),
     stage,
     h('div', { class: 'cad-bottom' }, toolRow, modeTabs),

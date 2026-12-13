@@ -26,6 +26,7 @@ export function initNav(rootEl: HTMLElement, home: View) {
       top.destroy?.()
       top.el.remove()
       const prev = stack[stack.length - 1]
+      prev.el.dataset.enter = 'back'
       prev.el.hidden = false
       prev.onShow?.()
     }
@@ -37,6 +38,7 @@ export function pushView(view: View) {
   prev.onHide?.()
   prev.el.hidden = true
   stack.push(view)
+  view.el.dataset.enter = 'forward'
   root.appendChild(view.el)
   history.pushState({ depth: stack.length - 1 }, '')
   view.onShow?.()

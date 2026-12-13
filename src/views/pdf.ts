@@ -139,7 +139,7 @@ export async function createPdfView(blob: Blob, name: string): Promise<View> {
 
   const el = h(
     'div',
-    { class: 'view' },
+    { class: 'view pdf-view' },
     h(
       'header',
       { class: 'topbar' },

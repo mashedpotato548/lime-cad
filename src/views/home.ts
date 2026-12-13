@@ -4,6 +4,7 @@ import { addFile, deleteFile, getFileBlob, listFiles, touchFile, type LibraryEnt
 import { actionSheet, busy, clear, confirmDialog, formatBytes, formatDate, h, icon, iconButton, sheet, toast } from '../ui/dom'
 import { iconFor, kindOf } from '../util/filetypes'
 import { shareFiles } from '../util/share'
+import { createHero, createMarquee } from './hero'
 
 const KIND_LABEL: Record<string, string> = { archive: 'Archive', pdf: 'PDF', cad: 'Drawing', image: 'Image', text: 'Text', other: 'File' }
 
@@ -81,6 +82,7 @@ export function createHomeView(): View {
       console.error(e)
     }
     clear(list)
+    list.classList.toggle('is-empty', entries.length === 0)
     recentHead.hidden = entries.length === 0
     if (!entries.length) {
       list.appendChild(
@@ -88,13 +90,13 @@ export function createHomeView(): View {
           'div',
           { class: 'empty' },
           h('p', { class: 'empty-title' }, 'No files yet'),
-          h('p', { class: 'muted' }, 'Save the attachment from WhatsApp or Mail to the Files app, then tap Open files.'),
+          h('p', { class: 'empty-lead' }, 'Save the attachment from WhatsApp or Mail to the Files app, then tap Open files.'),
           h(
             'ul',
             { class: 'feature-list' },
-            h('li', null, icon('archive', 22), h('span', null, h('strong', null, 'ZIP and RAR'), ' Browse folders and read the PDFs inside.')),
-            h('li', null, icon('cad', 22), h('span', null, h('strong', null, 'DWG and DXF'), ' View plans, measure, draw and annotate.')),
-            h('li', null, icon('lock', 22), h('span', null, h('strong', null, 'Private'), ' Files never leave your iPhone.')),
+            h('li', { class: 'f-zip' }, h('span', { class: 'feature-badge' }, icon('archive', 22)), h('span', null, h('strong', null, 'ZIP and RAR'), 'Browse folders and read the PDFs inside.')),
+            h('li', { class: 'f-cad' }, h('span', { class: 'feature-badge' }, icon('cad', 22)), h('span', null, h('strong', null, 'DWG and DXF'), 'View plans, measure, draw and annotate.')),
+            h('li', { class: 'f-lock' }, h('span', { class: 'feature-badge' }, icon('lock', 22)), h('span', null, h('strong', null, 'Private'), 'Files never leave your iPhone.')),
           ),
         ),
       )
@@ -151,25 +153,25 @@ export function createHomeView(): View {
     'div',
     { class: 'view home' },
     h(
-      'header',
-      { class: 'home-head' },
-      h('img', { class: 'home-logo', src: './icons/logo.svg', alt: '', width: 44, height: 44 }),
-      h('h1', null, 'LimeCAD'),
-      iconButton('info', 'About LimeCAD', showAbout),
-    ),
-    h(
-      'main',
-      { class: 'home-body' },
+      'div',
+      { class: 'home-scroll' },
+      createHero(iconButton('info', 'About LimeCAD', showAbout, 'hero-about')),
+      createMarquee(),
       h(
-        'label',
-        { class: 'open-card', for: 'file-input' },
-        h('span', { class: 'open-icon' }, icon('plus', 28)),
-        h('span', { class: 'open-text' }, h('strong', null, 'Open files'), h('small', null, 'ZIP, RAR, PDF, DWG or DXF from the Files app')),
+        'main',
+        { class: 'home-body' },
+        h(
+          'label',
+          { class: 'open-card', for: 'file-input' },
+          h('span', { class: 'open-icon' }, icon('plus', 30)),
+          h('span', { class: 'open-text' }, h('strong', null, 'Open files'), h('small', null, 'ZIP · RAR · PDF · DWG · DXF')),
+        ),
+        input,
+        installHint,
+        recentHead,
+        list,
+        h('footer', { class: 'home-foot' }, h('b', null, 'LimeCAD'), h('span', null, `No account · No cloud · No ads · v${__APP_VERSION__}`)),
       ),
-      input,
-      installHint,
-      recentHead,
-      list,
     ),
   )
 
