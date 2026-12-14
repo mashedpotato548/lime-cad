@@ -1,10 +1,11 @@
 # LimeCAD
 
-A private iPhone web app that does three things:
+A private iPhone web app that does four things:
 
 1. **Opens ZIP and RAR archives** and shows what is inside, including PDFs.
 2. **Opens DWG and DXF drawings**, and lets you measure, draw and annotate on them.
 3. **Edits PDFs**: draw, add, change or remove text, box, highlight and underline, then merge PDFs or extract pages.
+4. **Copies the text out of photos and screenshots.**
 
 Files are processed on the phone. Nothing is uploaded.
 
@@ -60,6 +61,15 @@ The saved work lives in LimeCAD's storage on this iPhone:
 - It is not backed up to iCloud and does not move to another phone.
   Save finished PDFs to the Files app to keep a copy.
 
+### Photos and screenshots
+
+1. Tap **Open files** and pick a picture (from Photos or from Files).
+2. Tap **Text** at the top. The text is read on the phone, which takes a few seconds.
+3. Tap **Copy all**, or press and hold the text to select and copy only a part.
+   **Share the text** sends it straight to another app.
+
+English and French are recognised. It works offline.
+
 ### Drawings
 
 | Mode | Tools |
@@ -86,6 +96,14 @@ PDFs:
 - A password-protected PDF can be edited, but its saved pages are images and
   the saved copy has no password.
 
+Photos and screenshots:
+
+- Printed and on-screen text is read well. Handwriting is not.
+- Expect a few wrong characters, mostly accents, symbols and spacing in
+  numbers. Check numbers and references before relying on them.
+- Blurred, tilted or badly lit photos give poorer results. Text in languages
+  other than English and French loses its special characters.
+
 Drawings:
 
 - Editing means adding to a drawing. Existing objects cannot be moved or changed.
@@ -109,7 +127,10 @@ Built with Vite and TypeScript. PDFs are written with
 [@mlightcad/libredwg-web](https://github.com/mlightcad/libredwg-web), PDFs use
 [PDF.js](https://mozilla.github.io/pdf.js/), archives use
 [zip.js](https://gildas-lormeau.github.io/zip.js/) and
-[node-unrar-js](https://github.com/YuJianrong/node-unrar.js).
+[node-unrar-js](https://github.com/YuJianrong/node-unrar.js). Text in pictures
+is read by [Tesseract](https://github.com/tesseract-ocr/tesseract) through
+[tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0), with its
+English and French models shipped in the app.
 
 ## Design
 

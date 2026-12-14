@@ -187,7 +187,7 @@ export function createHero(about: HTMLElement): HTMLElement {
 
 /** Endless ticker of the formats the app opens. */
 export function createMarquee(): HTMLElement {
-  const words = ['ZIP', 'RAR', 'PDF', 'DWG', 'DXF', 'Measure', 'Draw', 'Annotate', 'Edit PDF', 'Merge']
+  const words = ['ZIP', 'RAR', 'PDF', 'DWG', 'DXF', 'Measure', 'Draw', 'Annotate', 'Edit PDF', 'Merge', 'Copy text']
   const run = () => h('span', { class: 'marquee-run', 'aria-hidden': 'true' }, words.map((w) => [h('b', null, w), h('i', null, '✺')]))
   return h('div', { class: 'marquee', role: 'presentation' }, h('div', { class: 'marquee-track' }, run(), run(), run()))
 }

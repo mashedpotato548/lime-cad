@@ -96,6 +96,7 @@ export function createHomeView(): View {
             { class: 'feature-list' },
             h('li', { class: 'f-zip' }, h('span', { class: 'feature-badge' }, icon('archive', 22)), h('span', null, h('strong', null, 'ZIP and RAR'), 'Browse folders and read the PDFs inside.')),
             h('li', { class: 'f-cad' }, h('span', { class: 'feature-badge' }, icon('cad', 22)), h('span', null, h('strong', null, 'DWG and DXF'), 'View plans, measure, draw and annotate.')),
+            h('li', { class: 'f-text' }, h('span', { class: 'feature-badge' }, icon('scantext', 22)), h('span', null, h('strong', null, 'Photos and screenshots'), 'Copy the text out of a picture.')),
             h('li', { class: 'f-lock' }, h('span', { class: 'feature-badge' }, icon('lock', 22)), h('span', null, h('strong', null, 'Private'), 'Files never leave your iPhone.')),
           ),
         ),
@@ -131,14 +132,14 @@ export function createHomeView(): View {
       h(
         'div',
         { class: 'dialog prose' },
-        h('p', null, 'LimeCAD opens ZIP and RAR archives, reads PDFs, and views DWG and DXF drawings with measuring, drawing and annotation tools.'),
+        h('p', null, 'LimeCAD opens ZIP and RAR archives, reads and edits PDFs, views DWG and DXF drawings with measuring, drawing and annotation tools, and copies the text out of photos and screenshots.'),
         h('h3', null, 'Install on the Home Screen'),
         h('p', null, 'In Safari, tap the Share button, then "Add to Home Screen". LimeCAD then opens full screen and works without a connection.'),
         h('h3', null, 'Your files stay on this iPhone'),
         h('p', null, 'Everything is processed on the device. Nothing is uploaded. Files you open are copied into LimeCAD so they remain available offline; removing them here does not touch the originals.'),
         h('h3', null, 'Saving drawings'),
         h('p', null, 'Edited drawings are exported as DXF, which AutoCAD and other CAD programs open, or as PDF for sharing.'),
-        h('p', { class: 'muted small' }, `Version ${__APP_VERSION__}. DWG support by LibreDWG (GPL-3.0), PDF rendering by PDF.js, RAR by UnRAR.`),
+        h('p', { class: 'muted small' }, `Version ${__APP_VERSION__}. DWG support by LibreDWG (GPL-3.0), PDF rendering by PDF.js, RAR by UnRAR, text recognition by Tesseract.`),
       ),
       { tall: true },
     )
@@ -164,7 +165,7 @@ export function createHomeView(): View {
           'label',
           { class: 'open-card', for: 'file-input' },
           h('span', { class: 'open-icon' }, icon('plus', 30)),
-          h('span', { class: 'open-text' }, h('strong', null, 'Open files'), h('small', null, 'ZIP · RAR · PDF · DWG · DXF')),
+          h('span', { class: 'open-text' }, h('strong', null, 'Open files'), h('small', null, 'ZIP · RAR · PDF · DWG · DXF · Photos')),
         ),
         input,
         h(

@@ -1,7 +1,7 @@
 {
   "name": "limecad",
   "private": true,
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "LimeCAD - open ZIP/RAR archives, read PDFs, view and mark up DWG/DXF drawings on iPhone",
   "license": "GPL-3.0-or-later",
   "type": "module",
@@ -14,10 +14,13 @@
   },
   "dependencies": {
     "@mlightcad/libredwg-web": "^0.9.11",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/fra": "^1.0.0",
     "@zip.js/zip.js": "^2.25.1",
     "node-unrar-js": "^2.0.2",
     "pdf-lib": "^1.17.1",
-    "pdfjs-dist": "^6.5.438"
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",

@@ -1251,6 +1251,12 @@ textarea.field {
   rotate: 6deg;
 }
 
+.f-text .feature-badge {
+  background: var(--hot);
+  border-radius: 50% 13px 50% 13px;
+  rotate: -5deg;
+}
+
 .f-lock .feature-badge {
   background: var(--sky);
   border-radius: 13px 50% 50% 50%;
@@ -2587,4 +2593,34 @@ textarea.field {
   color: var(--ink);
   border: 2px solid var(--ink);
   box-shadow: 3px 3px 0 var(--violet);
+}
+
+/* ------------------------------------------------------------ text found in a picture */
+
+.ocr-text {
+  max-height: 42vh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  background: #120a07;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.ocr-text::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.ocr-text:focus-visible {
+  outline: none;
+  border-color: var(--lime);
 }

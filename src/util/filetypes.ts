@@ -43,12 +43,19 @@ export function iconFor(name: string, isDir = false): string {
 export async function sniffKind(blob: Blob, name: string): Promise<{ kind: FileKind; ext: string }> {
   const ext = extOf(name)
   if (EXT[ext]) return { kind: EXT[ext], ext }
-  const head = new Uint8Array(await blob.slice(0, 8).arrayBuffer())
+  const head = new Uint8Array(await blob.slice(0, 12).arrayBuffer())
   const s = String.fromCharCode(...head)
   if (s.startsWith('PK\x03\x04') || s.startsWith('PK\x05\x06')) return { kind: 'archive', ext: 'zip' }
   if (s.startsWith('Rar!')) return { kind: 'archive', ext: 'rar' }
   if (s.startsWith('%PDF')) return { kind: 'pdf', ext: 'pdf' }
   if (/^AC1\.?\d/.test(s) || s.startsWith('AC10')) return { kind: 'cad', ext: 'dwg' }
+  // Photos and screenshots shared without a usable name.
+  if (s.startsWith('\x89PNG')) return { kind: 'image', ext: 'png' }
+  if (s.startsWith('\xff\xd8\xff')) return { kind: 'image', ext: 'jpg' }
+  if (s.startsWith('GIF8')) return { kind: 'image', ext: 'gif' }
+  if (s.startsWith('RIFF') && s.slice(8, 12) === 'WEBP') return { kind: 'image', ext: 'webp' }
+  if (s.slice(4, 8) === 'ftyp' && /^(heic|heix|mif1|msf1|avif)/.test(s.slice(8, 12))) return { kind: 'image', ext: 'heic' }
+  if (blob.type.startsWith('image/')) return { kind: 'image', ext }
   return { kind: 'other', ext }
 }
 
