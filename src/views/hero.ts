@@ -1,6 +1,5 @@
-// The home screen's animated "flyer": a dusk sky over a perspective drafting
-// grid, with a lemon slice turning like a setting sun and fruit bobbing around
-// it. Pure DOM, SVG and CSS; the only script is the squirt of juice on a tap.
+// The home screen's animated "flyer": a dusk sky over a glowing horizon, with a
+// lemon slice turning like a setting sun and fruit bobbing around it. Pure DOM, SVG and CSS; the only script is the squirt of juice on a tap.
 import { h } from '../ui/dom'
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
@@ -157,7 +156,7 @@ export function createHero(about: HTMLElement): HTMLElement {
     h('div', { class: 'hero-sky' }),
     h('div', { class: 'hero-stars' }),
     h('div', { class: 'hero-rays' }),
-    h('div', { class: 'hero-floor' }, h('div', { class: 'hero-grid' })),
+    h('div', { class: 'hero-floor' }),
     h('i', { class: 'orb o3' }),
     h('i', { class: 'orb o5' }),
     lemons,

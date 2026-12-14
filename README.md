@@ -135,7 +135,7 @@ English and French models shipped in the app.
 ## Design
 
 The interface is styled after early-90s rave flyers ("acid graphics"): a dusk
-sky over a perspective drafting grid, a lemon slice turning like a setting sun
+sky over a glowing horizon, a lemon slice turning like a setting sun
 with fruit bobbing around it (tap it for juice), acid lime on warm black, fat
 display type and hard offset shadows. Everything is
 CSS and inline SVG; motion is switched off when the phone asks for reduced

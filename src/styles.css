@@ -433,7 +433,7 @@ textarea.field {
   will-change: transform;
 }
 
-/* The drafting floor: a grid rushing toward the viewer. */
+/* The ground under the horizon: a plain sunset glow. */
 .hero-floor {
   position: absolute;
   left: 0;
@@ -441,32 +441,7 @@ textarea.field {
   top: var(--horizon);
   bottom: 0;
   overflow: hidden;
-  perspective: 130px;
-  perspective-origin: 50% 0;
   background: linear-gradient(180deg, #ff8a1a 0%, #d4260c 22%, #7a0d05 60%, #3a0503 100%);
-}
-
-.hero-grid {
-  position: absolute;
-  left: -90%;
-  right: -90%;
-  top: 0;
-  height: 420px;
-  transform-origin: 50% 0;
-  background-image: linear-gradient(rgba(255, 222, 74, 0.95) 2.5px, transparent 2.5px), linear-gradient(90deg, rgba(255, 222, 74, 0.95) 2.5px, transparent 2.5px);
-  background-size: 40px 40px;
-  background-position: 50% 0;
-  animation: grid-run 1.5s linear infinite;
-  will-change: transform;
-}
-
-@keyframes grid-run {
-  from {
-    transform: rotateX(66deg) translateY(-40px);
-  }
-  to {
-    transform: rotateX(66deg) translateY(0);
-  }
 }
 
 .hero-floor::after {
